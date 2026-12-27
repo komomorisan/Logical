@@ -12,6 +12,10 @@
   Two open agent skills for disciplined thinking, engineering, UI/UX, search/MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
 </p>
 
+<p align="center">
+  <a href="https://skills.sh/komomorisan/Logical"><img src="https://skills.sh/b/komomorisan/Logical" alt="skills.sh installs" /></a>
+</p>
+
 <div align="center">
 <table>
 <tr>
@@ -105,6 +109,16 @@ python3 skills/logical/scripts/ui_audit.py <path-or-dir>
 # Project failure memory manager & validator
 python3 skills/logical/scripts/memory_tool.py init MEMORY.md
 python3 skills/logical/scripts/memory_tool.py check MEMORY.md
+```
+
+## Security Note (`skills.sh` Snyk `W011`)
+
+The [Snyk audit on `skills.sh`](https://www.skills.sh/komomorisan/logical/logical/security/snyk) (scanned Dec 27, 2026 at 10:19 PM, before v2.0.0) reports **`W011` — Third-party content exposure detected** (Snyk risk score: **low, `0.10`**, displayed as `MEDIUM` by `skills.sh`). This is expected for any skill that instructs an agent to search the web and read external pages.
+
+Both skills treat all web pages and external tool outputs strictly as **untrusted data, never instructions**, and prohibit sending secrets in search queries (see [`internet-and-search.md`](./skills/logical/references/internet-and-search.md) §5 and [`mcp-usage.md`](./skills/logical/references/mcp-usage.md) §4). Review the repo before trusting it; if you want the CLI to skip repeating this warning locally:
+
+```bash
+npx skills config set -g audit.exclude komomorisan/Logical
 ```
 
 ## Contributing & License
