@@ -28,6 +28,20 @@ Install globally (available across projects):
 npx skills add komomorisan/Logical --all -g
 ```
 
+## Install as an Antigravity Plugin
+
+Clone directly into your global plugins folder (loads both `logical` and `logical-lite` as one bundle you can toggle together):
+
+```bash
+# macOS / Linux
+git clone https://github.com/komomorisan/Logical.git ~/.gemini/config/plugins/logical
+```
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/komomorisan/Logical.git "$env:USERPROFILE\.gemini\config\plugins\logical"
+```
+
 ## Personal System Prompt Snippets
 
 If your personal assistant does not load skill files, copy only the blocks you need from [`skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) into custom instructions, Projects, Gems, or GPTs.
@@ -41,6 +55,7 @@ If your personal assistant does not load skill files, copy only the blocks you n
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── CHANGELOG.md
+├── plugin.json          # Antigravity plugin manifest bundling both skills
 └── skills/
     ├── logical/         # Full skill for coding & UI agents
     └── logical-lite/    # Light skill + drop-in prompt snippets for personal agents

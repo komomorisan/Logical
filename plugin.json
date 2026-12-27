@@ -1,0 +1,20 @@
+{
+  "name": "logical",
+  "displayName": "Logical",
+  "description": "Bundle of the logical (coding and UI) and logical-lite (personal assistant) skills for canonical components, minimal copy, multi-directional research, honest reporting, and zero-finding review convergence.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Komo",
+    "url": "https://github.com/komomorisan"
+  },
+  "homepage": "https://github.com/komomorisan/Logical",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/komomorisan/Logical.git"
+  },
+  "suggestedPrompts": [
+    "Audit this page or template with logical and report only concrete rule violations",
+    "Build a minimal settings form with canonical components and no filler copy",
+    "Research this topic from multiple angles with logical-lite and flag any disagreements"
+  ]
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — 2026-12-27
+
+- Added root `plugin.json` manifest so the repository installs directly as an Antigravity plugin bundling both `logical` and `logical-lite` (while staying compatible with `skills.sh` / `npx skills add`).
+
 ## 1.0.0 — 2026-12-27
 
 - Renamed skill from `logical-ui` to `logical` (with `logical-ignore` suppression directive) under `skills/logical/`.
