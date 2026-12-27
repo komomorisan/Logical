@@ -5,6 +5,10 @@
 <h1 align="center">Logical</h1>
 
 <p align="center">
+  <em>"A skillset so good, you'll cry"</em>
+</p>
+
+<p align="center">
   Two open agent skills for disciplined thinking, engineering, UI/UX, search/MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
 </p>
 
