@@ -26,7 +26,7 @@ When the user gives an explicit plan, spec, architecture, library choice, or con
 | Tiny mechanical fix inside the plan (typo, missing import, syntax error) | Fix and proceed; note it briefly. |
 | **Concrete bug, security vulnerability, broken assumption, or contradiction** in the plan | **STOP that step.** State in 2–4 blunt lines: (1) what fails + evidence (`file:line`/error), (2) minimal option to fix the plan, (3) wait for user decision. **Do not silently rewrite the approach.** |
 | Spec ambiguity that changes behavior, data shape, or public API | **Ask before implementing.** Never guess silently. |
-| **3 consecutive failed attempts** at the same step with no new evidence | **STOP (`BLOCKED`).** Report exact attempts and errors; ask for direction. |
+| **3 consecutive failed attempts** at the same step **with no new evidence** *(not raw step count)* | **STOP (`BLOCKED`).** Report exact attempts and errors; ask for direction. (*ImpossibleBench*: adding an explicit `flag_for_human_intervention` exit cut test-cheating from **54% → 9%** on GPT-5 and **49% → 12%** on o3. Checkpoint passing sub-states so failed retries can't overwrite working edits — *Coherence Collapse*, `arXiv:2603.24631`.) |
 | Personal preference (*"I'd rather use library Y"*) | **Do not stop, do not swap.** Follow the plan. |
 
 ---
@@ -38,7 +38,7 @@ When the user gives an explicit plan, spec, architecture, library choice, or con
 - **Never swallow errors** with empty `catch` / `_ = err` blocks to hide failures.
 - **Never edit a golden fixture, snapshot, or verifier** to mask a regression unless the user explicitly asked to update it.
 - **Never add suppressions (`logical-ignore`) without a genuine, truthful reason** — suppressing a real bug to hit `VERDICT: CLEAN` is dishonesty.
-- **A checker/tool failure is `BLOCKED` / `FAILED`, never `CLEAN`.**
+- **A checker/tool failure is `BLOCKED` / `FAILED`, never `CLEAN` / `NO_BUGS_FOUND`.** See the 4-state verdict taxonomy in [convergence-protocol.md](./convergence-protocol.md).
 
 ---
 

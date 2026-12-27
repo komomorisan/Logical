@@ -2,7 +2,7 @@
 
 AI agents fail at research in a predictable way: they run **1–2 similar keyword searches**, accept the first agreeing snippets, and stop early. The result is shallow, echoed, biased toward SEO listicles, and misses contradictions, failure modes, and primary specs.
 
-This protocol enforces **logical, divergent, evidence-aware research**—useful both when investigating UI patterns and for any technical or design research task.
+This protocol enforces **logical, divergent, evidence-aware research**—useful both when investigating UI patterns and for any technical or design research task. For web search tool selection, query syntax, prompt-injection defense, and when **not** to search, see [internet-and-search.md](./internet-and-search.md).
 
 ---
 

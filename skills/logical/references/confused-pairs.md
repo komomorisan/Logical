@@ -78,7 +78,7 @@ Sources disagree slightly on exact cutoffs by context — use this triangulated 
 | **Alert / Banner** | Medium | No (dismiss or state clears) | Top of page/section | `role="alert"` only for urgent dynamic failure | Persistent outage, quota, maintenance, modal-scoped error. |
 | **Modal Dialog** | Highest | No | Centered overlay | Focus trapped inside; `Esc` closes | Irreversible confirmation or mandatory block. |
 
-*Key trap (Chrome Modern Web Guidance):* **Never show a corner toast while a modal dialog is open**—background content is inert to assistive tech. Render feedback inline inside the modal instead. And never rely solely on auto-dismissing toasts for info users *need* (WCAG 2.2.1).
+*Key trap (Chrome Modern Web Guidance):* **Never show a corner toast while a modal dialog is open**—background content is inert to assistive tech. Render feedback inline inside the modal instead. And never rely solely on auto-dismissing toasts for info users *need* (WCAG 2.2.1). For **Undo vs. Soft-Delete vs. Confirm**, confirmation fatigue, and empty-state subtypes, see [ux-principles-and-flows.md](./ux-principles-and-flows.md) §3–§4.
 
 ---
 

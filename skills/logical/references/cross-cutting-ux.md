@@ -22,6 +22,7 @@ Often ignored until production breakage—bake these structural contracts in fro
 - **Icon mirroring:** mirror *directional* icons representing reading/navigation flow (`back`, `forward`, `next`, `indent`, `reply`). **Do NOT mirror** symmetric icons, logos, checkmarks, clocks, media play/rewind controls, or hand-holding/writing icons.
 - **Text expansion budget:** allow **+30–40%** width growth (German/French/Finnish expand sharply over English; Chinese/Japanese are shorter). Never lock button/nav/tab text inside fixed narrow pixel widths.
 - **Never concatenate translated strings** (`"Delete " + count + " " + noun`). Use full ICU MessageFormat strings with plural/gender rules, and format numbers/dates/currencies exclusively with **`Intl.NumberFormat` / `Intl.DateTimeFormat`**.
+- **Script typography & casing traps:** declare CSS **`text-autospace: normal`** for CJK–Latin gaps (browsers still default to `no-autospace`), remember WCAG 1.4.12 spacing overrides exempt scripts with connected/stacked glyphs, and use **locale-aware casing** (e.g., Turkish `İ`/`i`). Full 19-language guide: [multilingual-writing.md](./multilingual-writing.md).
 
 ---
 
@@ -51,7 +52,7 @@ Often ignored until production breakage—bake these structural contracts in fro
 | State | Copy Direction | Recovery Action | Special Rule |
 |---|---|---|---|
 | **400 / 422 Validation** | Name failing field & how to fix | Focus first invalid field | Keep **every** other entered value |
-| **401 / Session expired** | `"Sign in to continue"` | In-place re-auth or login with `returnTo` | Preserve unsaved form work whenever possible |
+| **401 / Session expired** | `"Sign in to continue"` | In-place re-auth or login with `returnTo` | Preserve unsaved drafts; reset idle timers on **local input** + warn `≥2 min` ahead ([ux-principles-and-flows.md](./ux-principles-and-flows.md) §4) |
 | **403 Forbidden** | `"You do not have access to this page"` | Request access / contact owner / go home | **Never show Retry** (retrying won't fix permissions!); remap to 404 if existence is secret |
 | **404 Not found** | `"Page not found"` (or `"deleted or moved"`) | Search / main links / Home | Clear escape paths |
 | **500 Server error** | `"Problem on our end"` (+ `"your data is safe"` only if true) | Retry + Support link + **reference/request ID** | Log error; link status page if available |

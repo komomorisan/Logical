@@ -1,11 +1,11 @@
 # Logical
 
-Two open agent skills for disciplined thinking, minimal noise, multi-directional research, honest reporting, and zero-finding convergence.
+Two open agent skills for disciplined thinking, engineering, UI/UX, search/MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
 
 | Skill | Audience | Includes |
 |---|---|---|
-| [`skills/logical`](./skills/logical/SKILL.md) | **Coding & UI agents** (web/app UI, templates, forms, design tokens, audits, modular code) | `SKILL.md`, 15 reference guides, `MEMORY.template.md`, `ui_audit.py`, `memory_tool.py` |
-| [`skills/logical-lite`](./skills/logical-lite/SKILL.md) | **Personal / general-purpose agents** (non-coding tasks: research, writing, planning, reviews) | `SKILL.md`, 3 lightweight reference guides, modular [`SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) |
+| [`skills/logical`](./skills/logical/SKILL.md) | **Coding, UI & full-spectrum agents** (web/app UI, UX, search, MCP, code/security, dev workflow, debugging, bug finding, subagents/swarms, work, scheduling/cron, formatting, anti-AI-slop, 19 languages) | `SKILL.md`, 28 reference guides, `MEMORY.template.md`, `ui_audit.py`, `memory_tool.py` |
+| [`skills/logical-lite`](./skills/logical-lite/SKILL.md) | **Personal / general-purpose agents** (jargon-free: research, writing, formatting, 19 languages, work/time, delegation, honest reviews) | `SKILL.md`, 5 lightweight reference guides, 10 modular [`SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) |
 
 ## Install via `npx skills` (`skills.sh`)
 

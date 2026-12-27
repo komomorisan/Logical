@@ -1,6 +1,8 @@
 # Microcopy & Noise Control (Eliminating AI Note-Text Bloat)
 
-> *"If you find yourself having to explain how the user interface works, that's a sign something has gone wrong. Fix the interface so it does not need explaining."* — GOV.UK Service Manual
+> *"If you find yourself having to explain how the user interface works, that's a sign something has gone wrong. Fix the interface so it does not need explaining."* — GOV.UK
+
+*(Scope: rules below govern **English/Latin UI microcopy**. For long-form prose, engineering docs, formatting, and prose anti-AI-slop, use [writing-formatting-and-anti-slop.md](./writing-formatting-and-anti-slop.md). For non-English UI/prose — do not apply English casing, periods, or spacing blindly — use [multilingual-writing.md](./multilingual-writing.md).)* Service Manual
 
 AI agents flood UIs with explanatory text for three structural reasons: (1) RLHF rewards "busy, thorough-looking" output, (2) training templates are full of marketing filler, and (3) **context leakage**—LLMs blur internal architecture notes into end-user copy. In real software, **every unnecessary word slows scanning and hides real warnings.**
 
@@ -32,6 +34,7 @@ If all three are **NO** → **delete the DOM node entirely.** Do not rewrite it 
 - **Put the important words first** (`Wrong password`, not `You have entered the wrong password`; `Total cost`, not `This is the total cost`).
 - **Keep line length readable:** `65ch–75ch` max width for prose; `1.5–1.7` body line height; left-aligned (avoid justified text).
 - **No context leakage:** never print implementation trivia (`"Stored via PostgreSQL JSONB"`, `"Rendered server-side via HTMX"`) in end-user UI copy.
+- **Plain readability:** aim low (UK Home Office UCD: reading age ~9; W3C COGA: `<50`-word paragraphs, active voice, no double negatives/idioms — see [ux-principles-and-flows.md](./ux-principles-and-flows.md) §7).
 
 ---
 
@@ -48,7 +51,7 @@ If all three are **NO** → **delete the DOM node entirely.** Do not rewrite it 
 | **Alert / Banner (`.alert`)** | 1 short sentence (+ action) | System state or risk only. Max 1 per view context. |
 | **Toast / Snackbar** | 2–6 words (+ `Undo`) | `Changes saved` — not `Your changes have been saved successfully!` |
 | **Tooltip** | 1–6 words | Icon name or acronym only. Never required info. |
-| **Empty state** | Short title + 1 CTA | `No webhooks yet` + `[Add webhook]`. |
+| **Empty state** | Short title + 1 CTA *(+1 orientation line for novice first-run)* | Expert CRUD: `No webhooks yet` + `[Add webhook]`. First-run: 1 short line + fastest start ([ux-principles-and-flows.md](./ux-principles-and-flows.md) §3). |
 
 ---
 
@@ -68,6 +71,8 @@ If all three are **NO** → **delete the DOM node entirely.** Do not rewrite it 
 - `NEW` / `PRO` / `AI` / `BETA` / pulsing `● LIVE` badge spam on every row or title
 - Emoji prefixes on every heading (`🚀 Getting Started`, `⚙️ Settings`)
 - Monospace eyebrow labels stacked above every heading
+
+*Empirical UI-slop calibration (`design-bench`, Dec 2026: 300 AI vs. 132 Tranco vs. 123 Awwwards SOTD):* high-signal reflexive tells are **tracked ALL-CAPS eyebrows (OR `25.2`)**, **eyebrow pills above H1 (OR `14.2`)**, **colored glows/halos (OR `8.6`)**, **serif-italic word in sans hero (OR `7.9`)**, and **icon card grids (OR `6.7`)**. Folk-lore bans fail: purple accent is not significant (OR `2.4`, CI `1.0–6.2`) and glassmorphism is **higher on SOTD (`15.4%`) than AI (`5.0%`)** — target unchosen defaults and contrast/perf flaws, not intentional brand choices.
 
 ---
 

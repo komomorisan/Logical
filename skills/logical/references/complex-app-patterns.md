@@ -20,7 +20,7 @@ Rank encodings by human perceptual accuracy (**Cleveland & McGill / Heer & Bosto
 | **Single KPI vs. target** | **Big number + delta** or **Bullet graph / Progress bar** | Not bloated speedometer gauge taking 4× the space |
 | **Exact values lookup** | **Data Table** (tabular nums) | Not unlabeled chart forcing hover-guessing |
 
-*Banned chart junk:* 3D charts, exploded pies, heavy gridlines, redundant legends (label series directly when possible), color-only encoding without labels/patterns.
+*Banned chart junk & nuance:* 3D charts, exploded pies, heavy gridlines, redundant legends (label series directly when possible), color-only encoding without labels/patterns, and **>3–6 KPIs** per glanceable dashboard header. *(Balance Tufte's data-ink minimalism with Few 2009 / Bateman CHI 2010: memorable minimal landmarks help recall, so strip decorative noise — not essential axis labels or context.)*
 
 ---
 
@@ -108,6 +108,7 @@ Rank encodings by human perceptual accuracy (**Cleveland & McGill / Heer & Bosto
 | **Financial, security, legal, permission writes** | **Pessimistic (wait for server confirm)** | Wrong optimistic state is unacceptable |
 
 - **Targeted rollback (avoid "Time-Traveling Rollback"):** never restore an old whole-list snapshot on failure (it wipes concurrent succeeded edits!). Undo **only the failed intent**, keep server mutations idempotent (idempotency keys + version checks), and **always surface a visible error** explaining the revert.
+- **Confirmation fatigue, retention & autosave:** see [ux-principles-and-flows.md](./ux-principles-and-flows.md) §4 (warning habituation, 7–30 day soft-delete TTL vs. **GDPR verifiable hard delete**, and separating continuous **Draft autosave** from explicit **Publish**).
 
 ---
 
@@ -119,3 +120,14 @@ Rank encodings by human perceptual accuracy (**Cleveland & McGill / Heer & Bosto
 - **Live vs. Apply:** use **live** filtering for fast single-click facets; use explicit **Apply** (or apply-on-close with live result count preview) inside multi-select dropdowns/panels so results don't jump mid-selection.
 - **Triple redundant visibility (Pencil & Paper):** (1) active state on the control itself, (2) count badge on collapsed `Filters` button, (3) **one applied-filters chip row** with `×` removal + global **`Clear all`** + URL query-param sync.
 - **Prevent zero-result dead ends:** show matching item counts beside facet options and disable conflicting combinations.
+
+---
+
+## 10. Large Lists: Plain DOM vs. Pagination vs. `content-visibility: auto` vs. Virtualization
+
+| Row Count / Shape | Default Approach | Trade-Off / Caveat |
+|---|---|---|
+| **≤ ~100–200 simple rows** | **Plain DOM** | Simplest, full native Find-in-Page, print, and a11y. |
+| **Lookup tables, search, archives** | **Server Pagination** (default 25–50/page) | Shareable URLs, reachable footer, exact jumps. |
+| **Long single-page docs / logs** | **`content-visibility: auto` + `contain-intrinsic-size: auto <px>`** | Skips offscreen layout/paint; add `table-layout: fixed` on `<table>` ([modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md)). |
+| **1,000+ live interactive rows** | **Virtualization / windowing** | Breaks native Find-in-Page & Ctrl+F unless custom-handled; test with virtualization **ON** (`aria-rowcount`, `aria-rowindex`, focus survival on scroll). |

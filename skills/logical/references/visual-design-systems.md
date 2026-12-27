@@ -44,7 +44,7 @@ Never ship `filter: invert(1)` and never mirror hex blindly.
 | **Brand accents** | Full saturation (e.g., M3 tone 40) | **Lighter & desaturated** ~15–30% (e.g., M3 tone 80) | Saturated accents vibrate against dark |
 | **Borders** | Subtle dark alpha / light gray | Subtle light alpha (`rgba(255,255,255,0.12)`) | Avoid harsh glowing outlines |
 
-- **Implementation:** set `color-scheme: light dark` + CSS `light-dark()` (Baseline May 2024), respect `prefers-color-scheme`, persist user override.
+- **Implementation:** set `color-scheme: light dark` (or `light only` to opt out of **Safari 27.3 Adaptive Dark Mode**) + CSS `light-dark()` (**Widely Nov 2026**; `<image>` values Newly Sep 2026), respect `prefers-color-scheme` and `prefers-reduced-transparency: reduce` (solid fallback behind translucent surfaces), and persist user override. See [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md).
 - **Critical trap:** test opacity-based muted text against your **lightest elevated dark surface** (`--surface-3`), not just the base canvas!
 - **State layers (M3):** hover `+8%`, focus `+10%`, press `+10%`, drag `+16%`; disabled content `on-surface` 38%, container 12%.
 

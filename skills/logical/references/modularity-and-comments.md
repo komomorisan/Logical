@@ -1,6 +1,6 @@
 # Modular Code, Modular UI & Signal-Only Comments
 
-Write code so a new page or feature **composes existing modules** instead of copying whole files or editing a giant monolith—and leave comments **only** where the code itself cannot carry the reason.
+Write code so a new page or feature **composes existing modules** instead of copying whole files or editing a giant monolith—and leave comments **only** where the code itself cannot carry the reason. For error contracts, types, concurrency, security-by-default, and dependencies, see [code-quality-and-security.md](./code-quality-and-security.md).
 
 ---
 
