@@ -1,30 +1,57 @@
-# Logical
+<p align="center">
+  <img src="https://img.komo.moe/logical-1.png" alt="Logical" />
+</p>
 
-Two open agent skills for disciplined thinking, engineering, UI/UX, search/MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
+<h1 align="center">Logical</h1>
 
-| Skill | Audience | Includes |
-|---|---|---|
-| [`skills/logical`](./skills/logical/SKILL.md) | **Coding, UI & full-spectrum agents** (web/app UI, UX, search, MCP, code/security, dev workflow, debugging, bug finding, subagents/swarms, work, scheduling/cron, formatting, anti-AI-slop, 19 languages) | `SKILL.md`, 28 reference guides, `MEMORY.template.md`, `ui_audit.py`, `memory_tool.py` |
-| [`skills/logical-lite`](./skills/logical-lite/SKILL.md) | **Personal / general-purpose agents** (jargon-free: research, writing, formatting, 19 languages, work/time, delegation, honest reviews) | `SKILL.md`, 5 lightweight reference guides, 10 modular [`SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) |
+<p align="center">
+  Two open agent skills for disciplined thinking, engineering, UI/UX, search/MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
+</p>
 
-## Install via `npx skills` (`skills.sh`)
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%">
 
-Install both skills:
+### `logical`
 
-```bash
-npx skills add komomorisan/Logical --all
-```
-
-Install one skill:
+Coding, UI &amp; full-spectrum agents.
+28 reference guides, `MEMORY.template.md`, `ui_audit.py`, and `memory_tool.py`.
 
 ```bash
 npx skills add komomorisan/Logical --skill logical
+```
+
+<a href="./skills/logical/SKILL.md">Read SKILL.md</a>
+<br><br>
+
+</td>
+<td align="center" width="50%">
+
+### `logical-lite`
+
+Personal / general-purpose agents (jargon-free).
+5 reference guides and 10 modular prompt snippets.
+
+```bash
 npx skills add komomorisan/Logical --skill logical-lite
 ```
 
-Install globally (available across projects):
+<a href="./skills/logical-lite/SKILL.md">Read SKILL.md</a> &middot; <a href="./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md">Prompt snippets</a>
+<br><br>
+
+</td>
+</tr>
+</table>
+</div>
+
+## Install Both or Globally
 
 ```bash
+# Both skills in the current project
+npx skills add komomorisan/Logical --all
+
+# Both skills globally (across projects)
 npx skills add komomorisan/Logical --all -g
 ```
 
