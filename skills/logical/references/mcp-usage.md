@@ -45,7 +45,7 @@ Engineering rules for choosing, loading, calling, securing, and verifying MCP se
 
 ## 3. Calling Discipline & Reliability
 
-1. **Read exact schema first:** inspect `inputSchema`, `outputSchema`, `annotations` before calling (especially with lazy/deferred loaders). Never guess parameter names, enums, or ID-vs-slug types. *(For web-search/fetch MCP servers, also check [internet-and-search.md](./internet-and-search.md) and optional [web-search provider manuals](../../web-search/references/provider-routing.md) for HTTP-200 partial errors, `query` vs `objective`, and date traps.)*
+1. **Read exact schema first:** inspect `inputSchema`, `outputSchema`, `annotations` before calling (especially with lazy/deferred loaders). Never guess parameter names, enums, or ID-vs-slug types. *(For web-search/fetch MCP servers, also check [internet-and-search.md](./internet-and-search.md) and the [provider manuals](./provider-routing.md) for HTTP-200 partial errors, `query` vs `objective`, and date traps.)*
 2. **Batch independent reads; serialize dependent calls & writes.**
 3. **Treat truncated / page-1 results as partial:** narrow filters or paginate through `nextCursor` — never synthesize completeness from partial payloads.
 4. **Retry matrix (no core MCP idempotency key exists in `2026-07-28`, SEP-2848):**

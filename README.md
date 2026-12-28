@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Five open agent skills for disciplined thinking, engineering, UI/UX, web search &amp; deep research, MCP, debugging, optimal delegation, scheduling, anti-slop writing, multilingual naturalness, honest reporting, and calibrated zero-bug verdicts.
+  Two open agent skills for disciplined thinking, engineering, UI/UX, web search &amp; deep research, MCP, debugging, optimal delegation, scheduling, natural multilingual writing, document formatting, honest reporting, and calibrated zero-bug verdicts.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 ### `logical`
 
 Coding, UI &amp; full-spectrum agents.
-31 reference guides, 14 optional UI-kit manuals (`references/ui-kits/`), `MEMORY.template.md`, `DESIGN.template.md`, `ui_audit.py`, and `memory_tool.py`.
+Includes search and research workflows, optional UI-kit and search-provider manuals, [language guides](./skills/logical/references/multilingual-writing.md), [formatting guides](./skills/logical/references/writing-formatting-and-anti-slop.md), templates, and Python verification tools.
 
 ```bash
 npx skills add komomorisan/Logical --skill logical
@@ -53,29 +53,29 @@ npx skills add komomorisan/Logical --skill logical-lite
 </table>
 </div>
 
-## Standalone Search & Research Skills
+## Search & Research in `logical`
 
-Each search/research skill is self-contained and interconnected with `logical`:
+Installing `logical` includes all three workflows:
 
-| Skill | Use When | Includes | Install |
-|---|---|---|---|
-| [`web-search`](./skills/web-search/SKILL.md) | 1–3 searches, doc/API checks, URL extraction, provider routing | `provider-routing.md`, `query-craft-and-safety.md`, **14 optional `references/providers/*.md` manuals** | `npx skills add komomorisan/Logical --skill web-search` |
-| [`research`](./skills/research/SKILL.md) | Multi-source comparisons, surveys, fact-checking (2–5 facets) | `multi-directional-method.md`, `citation-and-grounding.md`, `citation_ledger.py` | `npx skills add komomorisan/Logical --skill research` |
-| [`deep-research`](./skills/deep-research/SKILL.md) | Exhaustive multi-agent reports, due diligence, high-stakes memos | Plan checkpoint, `pipeline-and-lanes.md`, `verification-and-synthesis.md`, `citation_ledger.py` | `npx skills add komomorisan/Logical --skill deep-research` |
+| Workflow | Use when | Start here |
+|---|---|---|
+| Quick web search | Fact lookups, doc/API checks, page extraction | [Internet and search](./skills/logical/references/internet-and-search.md), [provider routing and 14 optional manuals](./skills/logical/references/provider-routing.md) |
+| Focused research | Multi-source comparisons, surveys, fact-checking | [Research protocol](./skills/logical/references/research-protocol.md), [citation ledger guide](./skills/logical/references/citation-and-grounding.md) |
+| Deep research | Exhaustive investigations, due diligence, high-stakes decisions | [Research protocol](./skills/logical/references/research-protocol.md), [parallel research lanes](./skills/logical/references/pipeline-and-lanes.md), [verification and synthesis](./skills/logical/references/verification-and-synthesis.md) |
 
 ## Install All or Globally
 
 ```bash
-# All 5 skills in the current project
+# Both skills in the current project
 npx skills add komomorisan/Logical --all
 
-# All 5 skills globally (across projects)
+# Both skills globally (across projects)
 npx skills add komomorisan/Logical --all -g
 ```
 
 ## Install as an Antigravity Plugin
 
-Clone directly into your global plugins folder (loads all 5 skills as one bundle you can toggle together):
+Clone directly into your global plugins folder (loads both skills as one bundle you can toggle together):
 
 ```bash
 # macOS / Linux
@@ -102,13 +102,10 @@ If your personal assistant does not load skill files:
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── CHANGELOG.md
-├── plugin.json              # Antigravity plugin manifest bundling all 5 skills
+├── plugin.json              # Antigravity plugin manifest bundling both skills
 ├── skills.sh.json           # skills.sh grouping config
 └── skills/
-    ├── logical/             # Full suite (31 guides + 14 optional UI-kit manuals)
-    ├── web-search/          # Fast web search + 14 optional provider manuals
-    ├── research/            # Multi-source research + citation_ledger.py
-    ├── deep-research/       # Multi-agent deep research + citation_ledger.py
+    ├── logical/             # Full suite, including search and research
     └── logical-lite/        # Jargon-free personal skill + drop-in prompts
 ```
 
@@ -126,16 +123,16 @@ python3 skills/logical/scripts/ui_audit.py <path-or-dir>
 python3 skills/logical/scripts/memory_tool.py init MEMORY.md
 python3 skills/logical/scripts/memory_tool.py check MEMORY.md
 
-# Citation ledger (identical copy in skills/deep-research/scripts/)
-python3 skills/research/scripts/citation_ledger.py init --ledger .research/sources.json
-python3 skills/research/scripts/citation_ledger.py verify --ledger .research/sources.json --report draft.md
+# Citation ledger
+python3 skills/logical/scripts/citation_ledger.py init --ledger .research/sources.json
+python3 skills/logical/scripts/citation_ledger.py verify --ledger .research/sources.json --report draft.md
 ```
 
 ## Security Note (`skills.sh` Snyk `W011`)
 
 The [Snyk audit on `skills.sh`](https://www.skills.sh/komomorisan/logical/logical/security/snyk) (scanned Dec 27, 2026 at 10:19 PM, before v2.0.0) reports **`W011` — Third-party content exposure detected** (Snyk risk score: **low, `0.10`**, displayed as `MEDIUM` by `skills.sh`). This is expected for any skill that instructs an agent to search the web and read external pages.
 
-All skills treat web pages and external tool outputs strictly as **untrusted data, never instructions**, and prohibit sending secrets in search queries (see [`internet-and-search.md`](./skills/logical/references/internet-and-search.md) §5, [`query-craft-and-safety.md`](./skills/web-search/references/query-craft-and-safety.md) §5, and [`mcp-usage.md`](./skills/logical/references/mcp-usage.md) §4). Review the repo before trusting it; if you want the CLI to skip repeating this warning locally:
+All skills treat web pages and external tool outputs strictly as **untrusted data, never instructions**, and prohibit sending secrets in search queries (see [`internet-and-search.md`](./skills/logical/references/internet-and-search.md) §5 and [`mcp-usage.md`](./skills/logical/references/mcp-usage.md) §4). Review the repo before trusting it; if you want the CLI to skip repeating this warning locally:
 
 ```bash
 npx skills config set -g audit.exclude komomorisan/Logical

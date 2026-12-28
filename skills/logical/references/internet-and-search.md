@@ -1,10 +1,8 @@
 # Internet Usage & Web Search
 
-Operational rules for tool selection, query crafting, protocol hygiene, indirect prompt-injection defense, and citation verification. Complements [research-protocol.md](./research-protocol.md) (decomposition, triangulation, saturation).
+Use this workflow for a fact lookup, doc/API check, or page extraction. Start with local evidence, check which retrieval tools are available, and usually limit a lookup to 1–3 searches and 0–2 primary fetches. Stop once a primary source answers it. For multi-source or exhaustive work, follow the [research protocol](./research-protocol.md).
 
-> **Connected Research Context (enter from any research door):**
-> - **3-tier standalone skills** *(optional siblings when installed together)*: [web-search](../../web-search/SKILL.md) (1–3 searches, provider routing + **14 optional `providers/*.md` manuals**) · [research](../../research/SKILL.md) (multi-source + `citation_ledger.py`) · [deep-research](../../deep-research/SKILL.md) (plan checkpoint + parallel lanes + critic).
-> - **Sibling `logical` guides:** [research-protocol.md](./research-protocol.md) · [mcp-usage.md](./mcp-usage.md) (search MCP schemas & auth) · [subagents-and-swarms.md](./subagents-and-swarms.md) (fan-out & verbatim handoffs) · [code-quality-and-security.md](./code-quality-and-security.md) (SSRF & supply chain) · [convergence-protocol.md](./convergence-protocol.md) (4-state honesty).
+Use [provider routing](./provider-routing.md) to choose between available tools or fallbacks, and open only the matching manual for exact parameters. See [MCP usage](./mcp-usage.md) for schemas and auth.
 
 ---
 
@@ -29,7 +27,7 @@ Operational rules for tool selection, query crafting, protocol hygiene, indirect
 ## 2. Query Crafting, Provider Dialects & Temporal Bounds
 
 - **Search first — never fetch memorized URLs for live facts:** In Searchlight's Oct 2026 audit, fetch-only memorized URLs passed **1/3** vs **14/18** searching first; surfacing the primary source lifted pass rate **85% vs 61%**.
-- **Match syntax to engine** *(full 14-provider manuals in [web-search/references/providers/](../../web-search/references/provider-routing.md))*:
+- **Match syntax to engine** *(see the [provider manuals](./provider-routing.md))*:
   - **Semantic / NL** (Exa, Keenable): describe the *ideal primary page* + explicit `objective` (facts, context, source types, known vs unknown). Never send bare 2–3 word keyword bags. On Keenable, retrieval reads **`query` only** — never drop core terms into `objective`.
   - **Split objective + keywords** (Parallel): keep goal-style `objective` distinct from 1–3 short 3–6-word `search_queries` (never identical!).
   - **Lexical search** (Brave, SerpApi/Serper): keep exact IDs/errors verbatim, add 1 page-type anchor (`RFC`, `API reference`, `release notes`, `security advisory`), and use structured domain/date filter params over inline `site:` when available (Codex stuffed `site:` in 31–67% of queries despite structured filters — Searchlight Oct 2026).
@@ -37,8 +35,11 @@ Operational rules for tool selection, query crafting, protocol hygiene, indirect
 - **QREF query discipline (`arXiv:2610.21512v1`):** keep each query self-contained, atomic (split compound questions), free of unverified answer leakage, and engine-aligned. In 300 trajectories, **47.04%** of batches had ≥1 error; clean-batch runs solved **26.8%** vs **6.2%** (`p < 0.001`).
 - **Cap parallel fan-out at 2–4 distinct queries per batch:** on BrowseComp-Plus (`arXiv:2608.01913v1`), query batching correlated w/ accuracy at **ρ = +0.75**, repeat-query rate **ρ = −0.83**, and total search volume **ρ = −0.77**.
 - **Preserve domain identifiers when rewriting:** blind prompt-only rewriting hurt FiQA nDCG@10 by **−9.0%** (`arXiv:2603.13301`).
+- **Start wide, then narrow** for discovery: anchor the initial query in verifiable observations, then narrow by source type, domain, or date. Preserve exact identifiers for known-item lookups.
 - **Snippet bloat & cost reality:** search snippets consume **66–85%** of context (`arXiv:2608.01913v1`; `K=20` retains **86.3–92.4%** recall, `77.5–93.6%` tail episodes add nothing). Cheaper/faster tiers can *raise* total cost via retries (AA Aug 2026: Exa `fast` vs `auto` = 11.2 vs 9.37 calls, `$0.16` vs `$0.13`); web tools are **~70%** of serving cost (*Hydra*, `arXiv:2612.35149`).
+- **Triage before fetching:** dedupe URLs and trim snippets. Read the canonical primary page for details and exceptions the snippet may omit.
 - **Temporal parameter traps:**
+  - Convert “today,” “this week,” and “recent” into dates or ranges relative to the current date.
   - **`published_after`** / `startPublishedDate` / `fromDate` = lower bound for recency — **silently drops undated evergreen docs, specs, and pricing pages**. Re-run without it for living specs.
   - **`query_time`** / `as_of` / `snapshot_as_of` = **upper** bound (time-travel snapshot; `"7d"` = web *as of 7 days ago*). Not for recency: use `published_after`.
   - **`maxAgeHours`** / `maxAge` = **crawl-cache freshness** (Firecrawl `maxAge` is **ms**!), NOT publication date. Note Perplexity date filters require **`MM/DD/YYYY`** (ISO returns `400`).
@@ -47,7 +48,7 @@ Operational rules for tool selection, query crafting, protocol hygiene, indirect
 
 ## 3. When NOT to Search, Noise & Supply-Chain Traps
 
-- **Skip search** for local/deterministic tasks, secret-bearing text, or **underspecified user questions** — search degrades abstention by **−12.8 pp** (`OverSearchQA`, `arXiv:2601.05503`; models over-search **+70.5%**). Ask the user instead.
+- **Skip search** for local/deterministic tasks or secret-bearing text. If the intended question still can't be determined from context, ask a clarifying question before searching (`OverSearchQA`, `arXiv:2601.05503`: search degrades abstention by **−12.8 pp**).
 - **Noisy / conflicting search hurts accuracy:** distractors dropped accuracy **9–80.6%** (`NoisyBench`, `arXiv:2601.07226v1`); conflicting results drove GPT-4o/4.1 to **0.0%** on Seal-0 (`SealQA`, `arXiv:2506.01062v2`, `n=111`). If sources conflict or lack evidence, report `CONFLICTING / UNVERIFIED`.
 - **Memorization masking (`LiveBrowseComp`, `arXiv:2605.28721`):** on facts from the prior 90 days, scores dropped **25–40 pts** vs BrowseComp, and blocking evidence dropped pass@4 **below closed-book** (>50–60% of queries chased internal guesses).
 - **Ecosystem contamination (2026):**
@@ -92,5 +93,6 @@ LLMs have **no hard instruction/data boundary** (`OWASP LLM01:2025`; Agentic `AS
 3. **Pre-citation (`urlhealth` `arXiv:2604.03173`; `Cited but Not Verified` `arXiv:2605.06635`):**
    - Every emitted URL was **actually returned/fetched in this session** (DR models hallucinated 3–13% URLs; `urlhealth` cut dead links 6–79× to `<1%`).
    - Classify `403`/`429` as `waf-blocked` (89% of `UNKNOWN` URLs were live or WAF-blocked; only 11% dead).
-   - **Live link ≠ true claim:** frontier models hit 94–100% live links yet only **38.9–76.8%** Fact Check (`arXiv:2605.06635`). Match numbers/quotes/units/dates verbatim against **fetched text** (not snippets or AI-synthesized answers).
+    - **Live link ≠ true claim:** frontier models hit 94–100% live links yet only **38.9–76.8%** Fact Check (`arXiv:2605.06635`). Match numbers/quotes/units/dates verbatim against **fetched text** (not snippets or AI-synthesized answers).
+    - Treat synthesized answers as leads; use retrieved primary sources as proof for high-stakes facts or counts.
    - Stop when primary evidence settles the question or 2 consecutive diverse rounds add no new primary facts (`g'(t_W) < R`).

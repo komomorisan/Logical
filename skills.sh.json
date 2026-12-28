@@ -4,18 +4,9 @@
   "groupings": [
     {
       "title": "Core Discipline Suite",
-      "description": "Full discipline suite for UI/UX (incl. 14 optional UI-kit manuals), web search, MCP, code quality, debugging, bug finding, zero-bug verdicts, subagents/swarms, scheduling, anti-slop writing, and 19 languages.",
+      "description": "Full discipline suite for UI/UX, quick web search, focused and deep research, MCP, code quality, debugging, bug finding, subagents, scheduling, multilingual writing, and document formatting. Includes optional UI-kit and search-provider manuals and a citation ledger.",
       "skills": [
         "logical"
-      ]
-    },
-    {
-      "title": "Search & Research",
-      "description": "Three-tier web retrieval and verification suite: fast search with 14 optional provider manuals, single-agent multi-source research with a citation ledger, and multi-agent deep research.",
-      "skills": [
-        "web-search",
-        "research",
-        "deep-research"
       ]
     },
     {

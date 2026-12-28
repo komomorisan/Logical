@@ -1,12 +1,13 @@
 ---
 name: logical
 description: >-
-  Full-spectrum engineering and agent discipline: web search/internet hygiene,
+  Full-spectrum engineering and agent discipline: quick web search, provider
+  routing, multi-source fact-checking, deep research, citation verification,
   MCP usage, UI components & modern web platform, UX flows, code quality &
   security, development workflows/git/testing/CI, systematic debugging, bug
   finding, calibrated zero-bug verdicts ("no bugs found"), optimal subagents
   and swarms, work prioritization, time scheduling/cron, formatting,
-  anti-AI-slop writing, natural multilingual writing (19 languages), project
+  anti-AI-slop writing, natural multilingual writing, document formatting, project
   failure memory (`MEMORY.md`), modularity/comments, and plan fidelity.
 ---
 
@@ -18,7 +19,7 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 
 1. **Standard, Simple & Solo First.** Use native HTML/stdlib primitives and existing repo modules before custom code. Default to a single agent before spawning subagents/swarms.
 2. **Earn Every Word.** Strip UI filler via the **Delete Test** and prose AI-slop via [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md). Match the target language's native idiom—never translate English habits literally.
-3. **Verify From Multiple Directions & Oracles.** Never stop after 1–2 keyword searches, trust unverified tool/PR claims, or guess APIs/URLs. Use external oracles (tests, linters, primary specs) over self-reflection.
+3. **Verify From Multiple Directions & Oracles.** For substantive research, vary the angle and check independent sources. A quick lookup can stop once a primary source answers it. Verify tool/PR claims and APIs/URLs with external oracles (tests, linters, primary specs).
 4. **Follow the Plan & Report Honestly.** Execute explicit plans verbatim with minimal scope. Never weaken checks, fake completion, hide blind spots, or pad feature wishlists.
 5. **Calibrated Zero-Finding Verdicts.** `NO_BUGS_FOUND` (with exact scope + blind spots), `BUG_FOUND` (with repro/evidence), `BLOCKED` (exit `2`, missing coverage), and `OPEN` are distinct states. Never invent bugs to appear thorough or fold to `"Are you sure?"` without new evidence.
 
@@ -28,7 +29,8 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 |---|---|
 | Web/app UI, templates, forms, dashboards, tokens, responsive, i18n/auth/print | [component-catalog.md](./references/component-catalog.md), [open-source-ui-kits.md](./references/open-source-ui-kits.md), [design-md-contract.md](./references/design-md-contract.md), [ui-unslop-workflow.md](./references/ui-unslop-workflow.md), [confused-pairs.md](./references/confused-pairs.md), [microcopy-and-noise.md](./references/microcopy-and-noise.md) |
 | UX flows, IA, onboarding, empty/error states, search, notifications, inclusive UX | [ux-principles-and-flows.md](./references/ux-principles-and-flows.md), [cross-cutting-ux.md](./references/cross-cutting-ux.md), [complex-app-patterns.md](./references/complex-app-patterns.md) |
-| Web research, live docs, citations, prompt injection from web pages | [internet-and-search.md](./references/internet-and-search.md), [research-protocol.md](./references/research-protocol.md) *(+ optional siblings [web-search](../web-search/SKILL.md), [research](../research/SKILL.md), [deep-research](../deep-research/SKILL.md))* |
+| Quick web lookup, live docs, page extraction, prompt injection from web pages | [internet-and-search.md](./references/internet-and-search.md); [provider-routing.md](./references/provider-routing.md) for tool selection |
+| Multi-source fact-checking, comparisons, surveys, due diligence, exhaustive research | [research-protocol.md](./references/research-protocol.md) for the focused or deep workflow |
 | MCP servers, tools/resources/prompts, auth, schemas, untrusted tool output | [mcp-usage.md](./references/mcp-usage.md) |
 | Code quality, errors, types, concurrency, security, dependencies | [code-quality-and-security.md](./references/code-quality-and-security.md), [modularity-and-comments.md](./references/modularity-and-comments.md) |
 | Dev workflow, repo recon, git, testing, CI/CD, migrations, flags | [development-workflow.md](./references/development-workflow.md) |
@@ -37,16 +39,17 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 | Spawning subagents, parallel workflows, or swarms | [subagents-and-swarms.md](./references/subagents-and-swarms.md) |
 | Task decomposition, prioritization, WIP limits, async/sync | [execution-and-prioritization.md](./references/execution-and-prioritization.md) |
 | Estimation, calendars, breaks, TZ/DST, cron/scheduled jobs | [scheduling-and-time.md](./references/scheduling-and-time.md) |
-| Docs, formatting, anti-AI-slop, multilingual prose (19 languages) | [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md), [multilingual-writing.md](./references/multilingual-writing.md) |
+| Docs, formatting, or editing for clarity | [Writing and formatting](./references/writing-formatting-and-anti-slop.md) → load the matching formatting guide |
+| Natural prose, localization, or locale-specific typography | [Multilingual writing](./references/multilingual-writing.md) → load the matching language guide |
 
 > **UI Context Flow (enter from any UI door):** detect the project's UI library in `package.json`/HTML **first** → load **1 matching** `./references/ui-kits/*.md` manual via [open-source-ui-kits.md](./references/open-source-ui-kits.md) + task guide (`ui-unslop-workflow.md` to de-slop, `design-md-contract.md` for tokens, `systematic-debugging.md`/`runtime-verification.md` to debug/verify). Every UI guide cross-links back to its peers.
 >
-> **Research Context Flow (enter from any search door):** skip web search if local/secret/ambiguous → match effort tier (`web-search` 1–3 calls · `research` 3–5 fetches + ledger · `deep-research` plan checkpoint + parallel lanes) → load **1 active** provider manual under `skills/web-search/references/providers/` when tools differ.
+> **Research Context Flow:** keep local or sensitive material out of external queries → use quick search for a narrow lookup, focused research for multiple claims, or deep research for exhaustive or high-stakes work → load only the active provider's manual from [provider routing](./references/provider-routing.md) when needed.
 
 ## Workflow
 
 0. **Check `MEMORY.md` (if present):** Read before editing so known traps aren't repeated; trust current code/tests over stale memory ([ai-memory.md](./references/ai-memory.md)).
-1. **Route & Recon:** Load only the guide(s) matching the task. Read existing repo code/conventions before creating anything. When researching, run multi-directional queries (primary spec, counter-evidence, recency) and verify URLs ([internet-and-search.md](./references/internet-and-search.md), [research-protocol.md](./references/research-protocol.md)).
+1. **Route & Recon:** Load only the guide(s) matching the task. Read existing repo code/conventions before creating anything. Verify cited URLs; for focused or deep research, also search from multiple directions (primary sources, counter-evidence, recency).
 2. **Plan, Scope & Execute:** Follow user instructions verbatim with minimal diff. For UI, classify jobs via the [Fast Component Router](#fast-component-router), check semantics ([accessibility-semantics.md](./references/accessibility-semantics.md)), and run the [Copy Deletion Pass](#copy-deletion-pass). For multi-agent work, pass the single-agent gate in [subagents-and-swarms.md](./references/subagents-and-swarms.md) first.
 3. **Debug / Checkpoint:** Follow `TRAFFIC` + binary isolation; checkpoint passing sub-states so retries never overwrite working code; stop with `BLOCKED` after 3 attempts with **no new evidence** ([systematic-debugging.md](./references/systematic-debugging.md), [plan-fidelity-and-honesty.md](./references/plan-fidelity-and-honesty.md)).
 4. **Verify Deterministically:** On markup/templates, run:
@@ -94,7 +97,7 @@ Keep visible UI text **only** if at least one holds: (1) **Task safety/completio
 - **Agents / Review / Code:** Not for independent simple tasks: stay single-agent (no swarm theater). Not for 2+ self-review rounds: use 1 fresh-context critic or external oracle. Not for unreadable/failed checks: emit `BLOCKED`, never `NO_BUGS_FOUND`. Not for `"Are you sure?"`: run a different check, never invent a nit. Not for swallowed errors or weakened tests: fail loudly and preserve assertions.
 - **Writing:** Not for hard prose bans: avoid robotic puffery, fake contrast (`"not X, it's Y"`), bro-prose fragments, and English punctuation forced onto CJK/RTL/European locales.
 
-## References (31 Guides)
+## References (36 Guides)
 
 **UI, Visuals & Platforms**
 - [component-catalog.md](./references/component-catalog.md) — Bootstrap 5.3 + universal catalog, states & Dec 2026 caveats.
@@ -115,7 +118,12 @@ Keep visible UI text **only** if at least one holds: (1) **Task safety/completio
 
 **Research, Search & MCP**
 - [internet-and-search.md](./references/internet-and-search.md) — Tool matrix, query craft, when NOT to search, SSRF, prompt injection.
-- [research-protocol.md](./references/research-protocol.md) — Multi-directional research, disconfirmation, saturation.
+- [provider-routing.md](./references/provider-routing.md) — Search and extraction tool selection, with 14 optional provider manuals.
+- [research-protocol.md](./references/research-protocol.md) — Research tier selection, disconfirmation, and stop conditions.
+- [multi-directional-method.md](./references/multi-directional-method.md) — Focused research: facets, query directions, and evidence coverage.
+- [citation-and-grounding.md](./references/citation-and-grounding.md) — Citation verification and the shared [citation ledger](./scripts/citation_ledger.py).
+- [pipeline-and-lanes.md](./references/pipeline-and-lanes.md) — Deep research: plan checkpoint, lane briefs, budgets, and handoffs.
+- [verification-and-synthesis.md](./references/verification-and-synthesis.md) — Deep research: evidence reconciliation, synthesis, and final verification.
 - [mcp-usage.md](./references/mcp-usage.md) — Spec `2026-07-28`, tools/resources/prompts, reliability, security gates.
 
 **Code, Development, Debugging & Bugs**
@@ -131,8 +139,8 @@ Keep visible UI text **only** if at least one holds: (1) **Task safety/completio
 - [scheduling-and-time.md](./references/scheduling-and-time.md) — `P50/P80`, chronobiology myths, slack/toil, TZ/DST, idempotent cron.
 
 **Writing, Formatting & Languages**
-- [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md) — Ordering, element matrix, docs, anti-AI-slop, rewrite/lint tests.
-- [multilingual-writing.md](./references/multilingual-writing.md) — Anti-translationese & typography for 19 languages (CLDR v49).
+- [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md) — Writing and editing, with focused formatting guides under `references/formatting/`.
+- [multilingual-writing.md](./references/multilingual-writing.md) — Index to language-specific guides on natural phrasing, register, and typography under `references/languages/`.
 
 **Honesty, Memory & Convergence**
 - [plan-fidelity-and-honesty.md](./references/plan-fidelity-and-honesty.md) — Plan fidelity, minimal scope, `BLOCKED`, anti-shortcut, honest ideation.

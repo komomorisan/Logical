@@ -1,7 +1,7 @@
 {
   "name": "logical",
   "displayName": "Logical",
-  "description": "Bundle of the logical (coding, UI/UX, search, MCP, debugging, bug finding, subagents/swarms, scheduling, writing & 19 languages) and logical-lite (jargon-free personal assistant) skills with calibrated zero-bug verdicts, anti-AI-slop rules, and honest reporting.",
+  "description": "Bundle of the logical (coding, UI/UX, search and research, MCP, debugging, bug finding, subagents, scheduling, multilingual writing, and document formatting) and logical-lite (jargon-free personal assistant) skills.",
   "version": "2.0.0",
   "author": {
     "name": "Komo",
