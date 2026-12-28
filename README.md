@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 85aeca2bb223dadb3584bf94ee9a65acc77022ff)
 <p align="center">
   <img src="https://img.komo.moe/logical-1.png" alt="Logical" />
 </p>
@@ -53,16 +52,6 @@ npx skills add komomorisan/Logical --skill logical-lite
 </tr>
 </table>
 </div>
-
-## Search & Research in `logical`
-
-Quick web search, focused research, and deep research are bundled into `logical`. There are no standalone search or research skills to install from this repository. Install `logical` to get all three workflows:
-
-| Workflow | Use when | Start here |
-|---|---|---|
-| Quick web search | Fact lookups, doc/API checks, page extraction | [Internet and search](./skills/logical/references/internet-and-search.md), [provider routing and 14 optional manuals](./skills/logical/references/provider-routing.md) |
-| Focused research | Multi-source comparisons, surveys, fact-checking | [Research protocol](./skills/logical/references/research-protocol.md), [citation ledger guide](./skills/logical/references/citation-and-grounding.md) |
-| Deep research | Exhaustive investigations, due diligence, high-stakes decisions | [Research protocol](./skills/logical/references/research-protocol.md), [parallel research lanes](./skills/logical/references/pipeline-and-lanes.md), [verification and synthesis](./skills/logical/references/verification-and-synthesis.md) |
 
 ## Install All or Globally
 
