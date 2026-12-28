@@ -28,7 +28,7 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 |---|---|
 | Web/app UI, templates, forms, dashboards, tokens, responsive, i18n/auth/print | [component-catalog.md](./references/component-catalog.md), [open-source-ui-kits.md](./references/open-source-ui-kits.md), [design-md-contract.md](./references/design-md-contract.md), [ui-unslop-workflow.md](./references/ui-unslop-workflow.md), [confused-pairs.md](./references/confused-pairs.md), [microcopy-and-noise.md](./references/microcopy-and-noise.md) |
 | UX flows, IA, onboarding, empty/error states, search, notifications, inclusive UX | [ux-principles-and-flows.md](./references/ux-principles-and-flows.md), [cross-cutting-ux.md](./references/cross-cutting-ux.md), [complex-app-patterns.md](./references/complex-app-patterns.md) |
-| Web research, live docs, citations, prompt injection from web pages | [internet-and-search.md](./references/internet-and-search.md), [research-protocol.md](./references/research-protocol.md) |
+| Web research, live docs, citations, prompt injection from web pages | [internet-and-search.md](./references/internet-and-search.md), [research-protocol.md](./references/research-protocol.md) *(+ optional siblings [web-search](../web-search/SKILL.md), [research](../research/SKILL.md), [deep-research](../deep-research/SKILL.md))* |
 | MCP servers, tools/resources/prompts, auth, schemas, untrusted tool output | [mcp-usage.md](./references/mcp-usage.md) |
 | Code quality, errors, types, concurrency, security, dependencies | [code-quality-and-security.md](./references/code-quality-and-security.md), [modularity-and-comments.md](./references/modularity-and-comments.md) |
 | Dev workflow, repo recon, git, testing, CI/CD, migrations, flags | [development-workflow.md](./references/development-workflow.md) |
@@ -40,6 +40,8 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 | Docs, formatting, anti-AI-slop, multilingual prose (19 languages) | [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md), [multilingual-writing.md](./references/multilingual-writing.md) |
 
 > **UI Context Flow (enter from any UI door):** detect the project's UI library in `package.json`/HTML **first** → load **1 matching** `./references/ui-kits/*.md` manual via [open-source-ui-kits.md](./references/open-source-ui-kits.md) + task guide (`ui-unslop-workflow.md` to de-slop, `design-md-contract.md` for tokens, `systematic-debugging.md`/`runtime-verification.md` to debug/verify). Every UI guide cross-links back to its peers.
+>
+> **Research Context Flow (enter from any search door):** skip web search if local/secret/ambiguous → match effort tier (`web-search` 1–3 calls · `research` 3–5 fetches + ledger · `deep-research` plan checkpoint + parallel lanes) → load **1 active** provider manual under `skills/web-search/references/providers/` when tools differ.
 
 ## Workflow
 

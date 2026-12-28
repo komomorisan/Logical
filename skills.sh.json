@@ -3,15 +3,24 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Engineering & Agent Suite",
-      "description": "Full discipline suite for UI/UX, web search, MCP, code quality, debugging, bug finding, zero-bug verdicts, subagents/swarms, scheduling, anti-slop writing, and 19 languages.",
+      "title": "Core Discipline Suite",
+      "description": "Full discipline suite for UI/UX (incl. 14 optional UI-kit manuals), web search, MCP, code quality, debugging, bug finding, zero-bug verdicts, subagents/swarms, scheduling, anti-slop writing, and 19 languages.",
       "skills": [
         "logical"
       ]
     },
     {
+      "title": "Search & Research",
+      "description": "Three-tier web retrieval and verification suite: fast search with 14 optional provider manuals, single-agent multi-source research with a citation ledger, and multi-agent deep research.",
+      "skills": [
+        "web-search",
+        "research",
+        "deep-research"
+      ]
+    },
+    {
       "title": "Personal Assistant",
-      "description": "Jargon-free everyday rules and 10 modular system prompt snippets for non-coding agents.",
+      "description": "Jargon-free everyday rules, standalone full system prompt, and modular positive/negative snippets for non-coding agents.",
       "skills": [
         "logical-lite"
       ]
