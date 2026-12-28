@@ -87,3 +87,9 @@ Often ignored until production breakage—bake these structural contracts in fro
 - Reset dark-mode backgrounds/colors to crisp **black on white** (`pt` font units).
 - Apply `break-inside: avoid` to **`tr`**, never to a multi-page `<table>` (fighting pagination breaks output).
 - Use `media="print"` on standalone print CSS files so they don't block initial screen paint.
+
+---
+
+## Connected UI Context
+- **Kit RTL/i18n/auth-form implementations:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual (`React Aria` 36 locales, `DaisyUI`, `Web Awesome`, `Basecoat`).
+- **De-slop, multilingual prose & UX recovery:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [multilingual-writing.md](./multilingual-writing.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [runtime-verification.md](./runtime-verification.md).

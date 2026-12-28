@@ -77,3 +77,9 @@ Every confirmed `BUG_FOUND` report requires:
 2. Tests pass under `-race`/TSan + PR fuzz smoke where applicable; changed logic passes diff-scoped mutation test on high-risk paths.
 3. PR `>400 LOC` non-generated → flag `SPLIT REQUIRED` rather than asserting thorough review.
 4. Every emitted bug passes the 5-field contract; every `NO_BUGS_FOUND` verdict follows [convergence-protocol.md](./convergence-protocol.md).
+
+---
+
+## Connected UI Context (When Reviewing Frontend / UI Code)
+- **Kit-specific defects, deprecations & contrast bugs:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual · [design-md-contract.md](./design-md-contract.md).
+- **UI slop & semantic/runtime review:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [component-catalog.md](./component-catalog.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [responsive-layout.md](./responsive-layout.md) · [runtime-verification.md](./runtime-verification.md).

@@ -112,3 +112,11 @@ Every component is defined by **purpose, use criteria, exact replacement rules (
 - **Ratio**: `.ratio.ratio-16x9`.
 - **Truncation**: `.text-truncate` (never on non-focusable status lozenges).
 - **Accessibility**: `.visually-hidden`, `.visually-hidden-focusable`, `.focus-ring`.
+
+---
+
+## Connected UI Context
+- **Using React/Vue/Svelte/Tailwind/CSS/WC kits?** [open-source-ui-kits.md](./open-source-ui-kits.md) → load the **1 matching** `ui-kits/*.md` manual · [framework-mappings.md](./framework-mappings.md).
+- **De-slop / redesign / lock tokens:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md).
+- **Tie-breakers, UX & a11y:** [confused-pairs.md](./confused-pairs.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md) · [microcopy-and-noise.md](./microcopy-and-noise.md).
+- **Verify & stop cleanly:** [runtime-verification.md](./runtime-verification.md) · [convergence-protocol.md](./convergence-protocol.md).

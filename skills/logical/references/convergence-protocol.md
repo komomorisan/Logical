@@ -7,7 +7,7 @@ When a user asks an AI to *"find slop / review / polish"* repeatedly, LLMs enter
 - **Same-session vs. fresh-context review (`arXiv:2603.12123v2`, `arXiv:2610.34577`, `arXiv:2603.16244`):** Cross-Context Review (CCR: F1 `28.6%`, Prec `31.5%`) beats a **second** same-session review (`SR2`: F1 `21.7%`, Prec `21.0%`, Holm `p=0.004`), though in v2 was **not** significantly ahead of a single same-session pass (`SR`: `27.1%`, `p=0.26`) or context-aware subagent (`SA`: `23.8%`, `p=0.057`; note Korean/English scoring confound). Independently, a **1-round fresh-context L3 critic** delivers `+6.9–9.5 pp` TB (`1.13–1.25×`) and `+3.9–6.6 pp` SWE (`1.00–1.04×`, `arXiv:2610.34577`), while **round 2+** degrades F1 `0.376 → 0.303` and adds **`+62%` FPs** (`arXiv:2603.16244`).
 - **Guessing-reward bias (*Nature* 2026, `s41586-026-10549-w`):** binary accuracy scoring strictly rewards guessing over abstaining; explicit prompt warnings alone do not reliably erase this bias.
 
-**Goal — harmony:** an audit that **converges idempotently** so that once genuine rule violations are gone, rerunning it genuinely returns **`VERDICT: CLEAN — 0 findings`** and touches **0 lines**.
+**Goal — harmony:** an audit that **converges idempotently** so that once genuine rule violations are gone, rerunning it genuinely returns **`VERDICT: CLEAN — 0 findings`** and touches **0 lines**. *(For multi-pass visual redesign of an already-built sloppy UI, see [ui-unslop-workflow.md](./ui-unslop-workflow.md), which gates directly into this verdict contract.)*
 
 ---
 
@@ -118,3 +118,10 @@ Checked clean: path/to/a.html, path/to/b.html
   # Only if owner decision needed:
   - [OPEN/REVIEW] <file:line> | trade-off: <1 line>
 ```
+
+---
+
+## Connected UI Context (When Auditing or De-Slopping UI)
+- **Visual/copy de-slop passes:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) (triage `Heavy`/`Light`/`NO_BUGS_FOUND` before editing).
+- **Exact library rules & suppressions:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual (don't flag valid DaisyUI/Tailwind/kit syntax as a Bootstrap error!) · [design-md-contract.md](./design-md-contract.md).
+- **Closed-rulebook UI sources:** [component-catalog.md](./component-catalog.md) · [microcopy-and-noise.md](./microcopy-and-noise.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [runtime-verification.md](./runtime-verification.md).

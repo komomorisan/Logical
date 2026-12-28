@@ -60,3 +60,9 @@ Native HTML/CSS replacements for JS libraries (**as of Dec 2026 — re-verify ag
   - `color-scheme` absent on `:root` → **WARN** (Safari 27.3 Adaptive Dark Mode risk).
   - `popover="hint"` without feature guard; `anchor()`/`anchor-center` without `position-anchor: auto` + `margin: 0` → **WARN**.
 - **Runtime gates:** Lighthouse/CrUX p75 (`LCP ≤ 2.5s`, `INP ≤ 200ms`, `CLS ≤ 0.1`); test virtualized grids with virtualization **ON** (`aria-rowcount`/`aria-rowindex`, focus survival on scroll).
+
+---
+
+## Connected UI Context
+- **Kit-level Baseline / CSS layer / Tailwind v4 traps:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual.
+- **De-slop, tokens, layout & verification:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md) · [visual-design-systems.md](./visual-design-systems.md) · [responsive-layout.md](./responsive-layout.md) · [runtime-verification.md](./runtime-verification.md).

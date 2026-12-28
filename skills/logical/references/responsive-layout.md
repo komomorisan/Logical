@@ -89,3 +89,9 @@ Use `@container` when a component renders in both a wide main area and a narrow 
   - **`100svh`** = smallest viewport — **never clips, never jumps** on scroll (best default for full-screen landing/load-visible layouts).
   - **`100dvh`** = dynamic height — tracks animating toolbars (good for fixed modals/overlays/app shells with fallback `100vh`; avoid on scroll-linked layouts where live resizing causes jitter).
 - **Safe areas (notched phones):** with `viewport-fit=cover`, pad fixed headers, bottom bars, and edge-to-edge sheets using `max(<design-pad>, env(safe-area-inset-*))` (e.g., `bottom` inset is `34px` on portrait Face ID iPhones).
+
+---
+
+## Connected UI Context
+- **Library responsive/mobile table & drawer traps:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual (e.g., Tabler `data-label`, Basecoat mobile `Sidebar`).
+- **De-slop, Baseline CSS & runtime viewport checks:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md) · [cross-cutting-ux.md](./cross-cutting-ux.md) · [runtime-verification.md](./runtime-verification.md).

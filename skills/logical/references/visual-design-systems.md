@@ -1,6 +1,6 @@
 # Visual Design Systems (Tokens, Color, Type, Space, Elevation, Icons, Motion)
 
-Visual consistency comes from **constrained tokens**, not ad-hoc per-screen values. Every color, spacing, radius, shadow, type step, and duration must come from a named token.
+Visual consistency comes from **constrained tokens**, not ad-hoc per-screen values. Every color, spacing, radius, shadow, type step, and duration must come from a named token. For capturing those tokens in an agent-readable, lintable `DESIGN.md` contract, see [design-md-contract.md](./design-md-contract.md) and [DESIGN.template.md](../resources/DESIGN.template.md).
 
 ---
 
@@ -95,3 +95,10 @@ Never ship `filter: invert(1)` and never mirror hex blindly.
   - **Standard / front-loaded (M3):** `cubic-bezier(0.2, 0, 0, 1)` (fast start, crisp settle). Use decelerate on enter, accelerate on exit. Avoid bounce/elastic curves for utilitarian SaaS UI.
 - **Compositor-only properties:** animate `transform` and `opacity` (avoid animating `width`, `height`, `top`, `left`, `padding`, `margin` — triggers layout thrash).
 - **Reduced motion (treat as baseline):** wrap non-essential motion inside `@media (prefers-reduced-motion: no-preference)`. Under reduced motion, swap movement/parallax/zoom for a brief opacity dissolve or instant state change—keep the state transition legible, don't break feedback.
+
+---
+
+## Connected UI Context
+- **Write & lint project tokens:** [design-md-contract.md](./design-md-contract.md) + [DESIGN.template.md](../resources/DESIGN.template.md).
+- **De-default your UI library & run de-slop passes:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual · [ui-unslop-workflow.md](./ui-unslop-workflow.md).
+- **Late-2026 CSS/CWV/glass budget & verification:** [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md) · [runtime-verification.md](./runtime-verification.md).

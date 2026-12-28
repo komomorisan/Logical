@@ -51,3 +51,10 @@
 - **WCAG 1.4.4 / 1.4.10 / 1.4.12 / 2.2.1:** Toasts and overlays must remain legible at 200% zoom, adjusted text spacing, and 320×256 reflow; any information in an auto-dismissing toast that users *need* must also exist persistently elsewhere.
 - **Color is never the sole indicator:** Pair badges, errors, and status colors with text or icon (+ `.visually-hidden` context on bare numeric badges).
 - **Disabled controls:** Contrast exemptions do not make mysterious buttons usable—keep form submit enabled with inline errors, or explain visibly why a control is disabled.
+
+---
+
+## Connected UI Context
+- **Kit-specific ARIA/primitive contracts & stock SC 1.4.11 traps:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual · [component-catalog.md](./component-catalog.md) · [confused-pairs.md](./confused-pairs.md).
+- **De-slop, tokens, responsive & inclusive UX:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md) · [responsive-layout.md](./responsive-layout.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md) · [cross-cutting-ux.md](./cross-cutting-ux.md).
+- **Runtime testing & honest reporting:** [runtime-verification.md](./runtime-verification.md) · [convergence-protocol.md](./convergence-protocol.md).

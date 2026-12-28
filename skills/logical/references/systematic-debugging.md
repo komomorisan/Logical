@@ -71,3 +71,9 @@ Zeller's single infection chain fits **deterministic code bugs**. For **distribu
 - **Zero debug artifacts / swallowed errors:** Ruff `T100` (`breakpoint`/`pdb`), `T201` (`print`), `S110` (`try-except-pass`), `S201` (`debug=True`); ESLint `no-debugger`, `no-console`, `no-empty`; Go `go test -race ./...` + `go vet` + `errcheck`. `git status` clean of stray scripts/dumps.
 - **Stop & escalate (`BLOCKED`):** after **3 failed attempts with no new evidence** (not raw step count!), **2× identical error**, or contradictory spec/tests → stop editing, emit 4-line status (`symptoms`, `ruled-out hypotheses + evidence`, `remaining blocker`, `next probe/option`), and flag human.
 - **Memory capture:** record non-obvious root causes via `memory_tool.py set --type TRAP`.
+
+---
+
+## Connected UI Context (When Debugging UI / CSS / Hydration / A11y Bugs)
+- **Check the kit's known late-2026 bugs first:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual (covers real SSR/hydration, focus-trap, Tailwind v4 layer, and `WRONG -> RIGHT` traps!).
+- **Rendered isolation, de-slop & Baseline checks:** [runtime-verification.md](./runtime-verification.md) · [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md) · [responsive-layout.md](./responsive-layout.md) · [accessibility-semantics.md](./accessibility-semantics.md).

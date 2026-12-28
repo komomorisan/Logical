@@ -12,7 +12,7 @@ description: >-
 
 Lightweight thinking, writing, research, planning, and honesty discipline for **personal (non-coding) agents** — zero engineering jargon.
 
-*(If you only need copy-paste blocks for custom instructions instead of a skill, use [SYSTEM_PROMPT_SNIPPETS.md](./SYSTEM_PROMPT_SNIPPETS.md).)*
+*(No skill loader? Copy-paste the full standalone prompt in [SYSTEM_PROMPT_FULL.md](./SYSTEM_PROMPT_FULL.md), or pick modular positive & negative blocks from [SYSTEM_PROMPT_SNIPPETS.md](./SYSTEM_PROMPT_SNIPPETS.md).)*
 
 ## Seven Core Rules
 
@@ -36,7 +36,8 @@ Lightweight thinking, writing, research, planning, and honesty discipline for **
 
 ## References
 
-- [SYSTEM_PROMPT_SNIPPETS.md](./SYSTEM_PROMPT_SNIPPETS.md) — 10 modular drop-in blocks for custom instructions, Gems, Projects, or GPTs.
+- [SYSTEM_PROMPT_FULL.md](./SYSTEM_PROMPT_FULL.md) — Complete standalone drop-in system prompt matching nearly the full skill.
+- [SYSTEM_PROMPT_SNIPPETS.md](./SYSTEM_PROMPT_SNIPPETS.md) — 10 modular positive snippets + 7 negative (`NEVER`) snippets & an all-in-one negative block.
 - [formatting-writing-and-languages.md](./references/formatting-writing-and-languages.md) — Structure/ordering, anti-AI-slop clusters, fact check, and 19-language cheat-sheet.
 - [work-time-and-delegation.md](./references/work-time-and-delegation.md) — Focus, realistic scheduling/buffers, myth checks, troubleshooting, tool hygiene, solo-first delegation.
 - [research-and-verify.md](./references/research-and-verify.md) — Multi-directional research, when NOT to search, safe browsing, pop-myth quick checks.

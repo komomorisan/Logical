@@ -131,3 +131,9 @@ Rank encodings by human perceptual accuracy (**Cleveland & McGill / Heer & Bosto
 | **Lookup tables, search, archives** | **Server Pagination** (default 25–50/page) | Shareable URLs, reachable footer, exact jumps. |
 | **Long single-page docs / logs** | **`content-visibility: auto` + `contain-intrinsic-size: auto <px>`** | Skips offscreen layout/paint; add `table-layout: fixed` on `<table>` ([modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md)). |
 | **1,000+ live interactive rows** | **Virtualization / windowing** | Breaks native Find-in-Page & Ctrl+F unless custom-handled; test with virtualization **ON** (`aria-rowcount`, `aria-rowindex`, focus survival on scroll). |
+
+---
+
+## Connected UI Context
+- **Library-specific tables, charts, dates, `Cmd+K`, DnD & editors:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual (e.g., `Bklit UI` / `TanStack Table v9` / `cmdk` in `ui-kits/shadcn-ui.md`, `MUI X`, `Mantine`, `React Aria`).
+- **De-slop, UX laws, a11y & runtime checks:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [runtime-verification.md](./runtime-verification.md).

@@ -1,6 +1,6 @@
 # Framework & Platform Mappings
 
-Same logical UI intent, translated cleanly into each stack's native idioms and gotchas. **Always obey the target stack's primitive contracts — never fight them with raw `<div>`s or cross-framework habits.**
+Same logical UI intent, translated cleanly into each stack's native idioms and gotchas. **Always obey the target stack's primitive contracts — never fight them with raw `<div>`s or cross-framework habits.** For choosing across React, Vue, Svelte, CSS-only, and Web Component kits — plus exact install traps and how to de-default each kit so it doesn't look AI-generated — see [open-source-ui-kits.md](./open-source-ui-kits.md).
 
 ---
 
@@ -78,3 +78,9 @@ Same logical UI intent, translated cleanly into each stack's native idioms and g
 | **Min touch target** | **`44 × 44 pt`** (default control size; 28pt floor only rare cases) | **`48 × 48 dp`** (~9mm physical) |
 
 *Cross-platform rule:* design touch targets to **`48×48`** (or `44px` minimum on web touch) so you satisfy both iOS, Android, and exceed WCAG 2.2 SC 2.5.8 (`24×24px` AA minimum). Note: native iOS inputs under `16px` trigger unwanted zoom on focus.
+
+---
+
+## Connected UI Context
+- **Deep per-library APIs, tutorials & de-default tokens:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual.
+- **De-slop, tokens, catalog & runtime checks:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md) · [component-catalog.md](./component-catalog.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [runtime-verification.md](./runtime-verification.md).

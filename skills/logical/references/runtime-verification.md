@@ -100,3 +100,9 @@ Deque's audit data places `axe-core` coverage around **~57% of issues by count**
 3. **Contrast over images, gradients, hover/focus states (SC 1.4.3):** `axe` only reliably measures solid backgrounds.
 4. **Screen-reader announcements (NVDA / VoiceOver / TalkBack):** verify live regions (`role="status"` toasts, inline errors), meaningful `alt` text (not just *present* `alt`), and dynamic dialogs.
 5. **Real mobile devices & browsers:** viewport emulation does not test iOS Safari toolbar/safe-area/auto-zoom or TalkBack/VoiceOver touch gestures — record untested environments explicitly as **unverified**, never silently assumed passing.
+
+---
+
+## Connected UI Context
+- **Fix what runtime checks find:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) (visual/slop passes) · [systematic-debugging.md](./systematic-debugging.md) (layout/hydration/JS bugs) · [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual.
+- **Rules & convergence:** [design-md-contract.md](./design-md-contract.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [responsive-layout.md](./responsive-layout.md) · [modern-web-platform-and-perf.md](./modern-web-platform-and-perf.md) · [convergence-protocol.md](./convergence-protocol.md).

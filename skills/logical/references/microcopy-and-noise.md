@@ -120,3 +120,11 @@ Never fill whitespace with notes or extra card borders:
 - **One surface cue:** border *or* shadow *or* tinted background—not all three.
 - **Shadows only on floating layers:** dropdown, popover, dialog, toast.
 - Constrain readable form/settings width (`max-width` / `.col-lg-6`).
+
+---
+
+## Connected UI Context
+- **Full visual + copy de-slop pass:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [design-md-contract.md](./design-md-contract.md) (Voice & Content Strategy).
+- **Kit-specific copy/label traps & components:** [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual · [component-catalog.md](./component-catalog.md).
+- **Long-form prose & non-English scripts:** [writing-formatting-and-anti-slop.md](./writing-formatting-and-anti-slop.md) · [multilingual-writing.md](./multilingual-writing.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md).
+- **Zero-finding stop:** [convergence-protocol.md](./convergence-protocol.md).

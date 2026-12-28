@@ -84,3 +84,9 @@ Logic beyond component selection: debunked pop-UX myths, IA validation threshold
 - **Low literacy (UK Home Office UCD):** aim for **reading age 9** even for specialists; define acronyms first use; `and` over `&`; explicit `lang` on page + foreign spans.
 - **Older adults (JMIR 2023, 40 studies, age >60):** concrete labeled icons (never bare `?`/`→`), single-tap gestures, minimize virtual keyboard, inset controls away from screen edges, clear safe exit on every screen, multisensory feedback, longer timeouts.
 - **Stress, trauma & crisis UX (USWDS, GOV.UK, 10x/GSA):** calm neutral tone (no red walls/countdown timers), **Save and exit** on long sensitive forms, **Exit this page** redirecting to neutral site + **`3× Shift within 5s`** (GOV.UK), skippable sensitive sections + local warnings.
+
+---
+
+## Connected UI Context
+- **Apply in real widgets & kits:** [component-catalog.md](./component-catalog.md) · [confused-pairs.md](./confused-pairs.md) · [complex-app-patterns.md](./complex-app-patterns.md) · [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual.
+- **De-slop, copy & a11y:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [microcopy-and-noise.md](./microcopy-and-noise.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [cross-cutting-ux.md](./cross-cutting-ux.md).

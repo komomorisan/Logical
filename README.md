@@ -24,7 +24,7 @@
 ### `logical`
 
 Coding, UI &amp; full-spectrum agents.
-28 reference guides, `MEMORY.template.md`, `ui_audit.py`, and `memory_tool.py`.
+31 reference guides, 14 optional UI-kit manuals (`references/ui-kits/`), `MEMORY.template.md`, `DESIGN.template.md`, `ui_audit.py`, and `memory_tool.py`.
 
 ```bash
 npx skills add komomorisan/Logical --skill logical
@@ -39,7 +39,7 @@ npx skills add komomorisan/Logical --skill logical
 ### `logical-lite`
 
 Personal / general-purpose agents (jargon-free).
-5 reference guides and 10 modular prompt snippets.
+5 reference guides, [full system prompt](./skills/logical-lite/SYSTEM_PROMPT_FULL.md), and 10 positive + 7 negative [`SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md).
 
 ```bash
 npx skills add komomorisan/Logical --skill logical-lite
@@ -77,9 +77,11 @@ git clone https://github.com/komomorisan/Logical.git ~/.gemini/config/plugins/lo
 git clone https://github.com/komomorisan/Logical.git "$env:USERPROFILE\.gemini\config\plugins\logical"
 ```
 
-## Personal System Prompt Snippets
+## Personal System Prompts (Full & Modular Snippets)
 
-If your personal assistant does not load skill files, copy only the blocks you need from [`skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) into custom instructions, Projects, Gems, or GPTs.
+If your personal assistant does not load skill files:
+- **Full drop-in prompt:** copy the single block from [`skills/logical-lite/SYSTEM_PROMPT_FULL.md`](./skills/logical-lite/SYSTEM_PROMPT_FULL.md) (nearly the full `logical-lite` skill in one prompt).
+- **Modular positive & negative blocks:** copy only what you need from [`skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md`](./skills/logical-lite/SYSTEM_PROMPT_SNIPPETS.md) (10 positive snippets, 7 negative `"NEVER"` snippets, plus an all-in-one negative block).
 
 ## Repository Layout
 
@@ -121,6 +123,10 @@ Both skills treat all web pages and external tool outputs strictly as **untruste
 npx skills config set -g audit.exclude komomorisan/Logical
 ```
 
-## Contributing & License
+## Contributing, Credits & License
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md). Released under the [MIT License](./LICENSE).
+See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md). Repository code and original docs are released under the [MIT License](./LICENSE).
+
+Adapted third-party references (with modifications documented inside each file):
+- [`ui-unslop-workflow.md`](./skills/logical/references/ui-unslop-workflow.md) — adapted from [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (`@heydamir`), under **CC BY 4.0**.
+- [`design-md-contract.md`](./skills/logical/references/design-md-contract.md) — adapted from [google-labs-code/design.md](https://github.com/google-labs-code/design.md) by Google Labs, under **Apache License 2.0**.

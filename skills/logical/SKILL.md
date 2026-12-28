@@ -26,7 +26,7 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 
 | Task | Load Reference(s) |
 |---|---|
-| Web/app UI, templates, forms, dashboards, tokens, responsive, i18n/auth/print | [component-catalog.md](./references/component-catalog.md), [confused-pairs.md](./references/confused-pairs.md), [microcopy-and-noise.md](./references/microcopy-and-noise.md), [modern-web-platform-and-perf.md](./references/modern-web-platform-and-perf.md) |
+| Web/app UI, templates, forms, dashboards, tokens, responsive, i18n/auth/print | [component-catalog.md](./references/component-catalog.md), [open-source-ui-kits.md](./references/open-source-ui-kits.md), [design-md-contract.md](./references/design-md-contract.md), [ui-unslop-workflow.md](./references/ui-unslop-workflow.md), [confused-pairs.md](./references/confused-pairs.md), [microcopy-and-noise.md](./references/microcopy-and-noise.md) |
 | UX flows, IA, onboarding, empty/error states, search, notifications, inclusive UX | [ux-principles-and-flows.md](./references/ux-principles-and-flows.md), [cross-cutting-ux.md](./references/cross-cutting-ux.md), [complex-app-patterns.md](./references/complex-app-patterns.md) |
 | Web research, live docs, citations, prompt injection from web pages | [internet-and-search.md](./references/internet-and-search.md), [research-protocol.md](./references/research-protocol.md) |
 | MCP servers, tools/resources/prompts, auth, schemas, untrusted tool output | [mcp-usage.md](./references/mcp-usage.md) |
@@ -38,6 +38,8 @@ One disciplined operating standard for coding, UI, research, tool-use, delegatio
 | Task decomposition, prioritization, WIP limits, async/sync | [execution-and-prioritization.md](./references/execution-and-prioritization.md) |
 | Estimation, calendars, breaks, TZ/DST, cron/scheduled jobs | [scheduling-and-time.md](./references/scheduling-and-time.md) |
 | Docs, formatting, anti-AI-slop, multilingual prose (19 languages) | [writing-formatting-and-anti-slop.md](./references/writing-formatting-and-anti-slop.md), [multilingual-writing.md](./references/multilingual-writing.md) |
+
+> **UI Context Flow (enter from any UI door):** detect the project's UI library in `package.json`/HTML **first** → load **1 matching** `./references/ui-kits/*.md` manual via [open-source-ui-kits.md](./references/open-source-ui-kits.md) + task guide (`ui-unslop-workflow.md` to de-slop, `design-md-contract.md` for tokens, `systematic-debugging.md`/`runtime-verification.md` to debug/verify). Every UI guide cross-links back to its peers.
 
 ## Workflow
 
@@ -90,10 +92,13 @@ Keep visible UI text **only** if at least one holds: (1) **Task safety/completio
 - **Agents / Review / Code:** Not for independent simple tasks: stay single-agent (no swarm theater). Not for 2+ self-review rounds: use 1 fresh-context critic or external oracle. Not for unreadable/failed checks: emit `BLOCKED`, never `NO_BUGS_FOUND`. Not for `"Are you sure?"`: run a different check, never invent a nit. Not for swallowed errors or weakened tests: fail loudly and preserve assertions.
 - **Writing:** Not for hard prose bans: avoid robotic puffery, fake contrast (`"not X, it's Y"`), bro-prose fragments, and English punctuation forced onto CJK/RTL/European locales.
 
-## References (28 Guides)
+## References (31 Guides)
 
 **UI, Visuals & Platforms**
 - [component-catalog.md](./references/component-catalog.md) — Bootstrap 5.3 + universal catalog, states & Dec 2026 caveats.
+- [open-source-ui-kits.md](./references/open-source-ui-kits.md) — Late-2026 OSS UI kits (React/Vue/Svelte/CSS/WC), install traps, de-defaulting & index to **14 optional deep manuals** under `./references/ui-kits/` *(load only the 1 matching file)*.
+- [design-md-contract.md](./references/design-md-contract.md) — Adapted `DESIGN.md` spec, `v0.4.0` bugs, SC 1.4.11 & lint gates (+ [DESIGN.template.md](./resources/DESIGN.template.md)).
+- [ui-unslop-workflow.md](./references/ui-unslop-workflow.md) — Adapted 9-pass unslop workflow (CC BY 4.0) with strict honesty & convergence guards.
 - [confused-pairs.md](./references/confused-pairs.md) — Decision matrices & option-count thresholds.
 - [microcopy-and-noise.md](./references/microcopy-and-noise.md) — Copy budgets, Delete Test, calibrated UI-slop ORs.
 - [accessibility-semantics.md](./references/accessibility-semantics.md) — Native HTML, WAI-ARIA APG, lethal ARIA traps.

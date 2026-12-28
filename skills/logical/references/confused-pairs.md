@@ -155,3 +155,9 @@ Sources disagree slightly on exact cutoffs by context — use this triangulated 
 | **Floating label** (`.form-floating`) | *Rare* — minimal 1–2 field screens with no hints. Fails on zoom, long labels, autocomplete overlap, and mimics filled input. |
 | **Placeholder as label** | **Banned.** Disappears when typing, breaks memory/a11y/contrast. |
 | **Single-column vs multi-column form** | **Single column by default** (multi-column breaks vertical scanning and causes skipped fields). Only pair tiny tightly-coupled values (e.g., `City / ZIP`, `Start / End date`). |
+
+---
+
+## Connected UI Context
+- **Exact primitive & kit API:** [component-catalog.md](./component-catalog.md) · [open-source-ui-kits.md](./open-source-ui-kits.md) → **1 matching** `ui-kits/*.md` manual · [framework-mappings.md](./framework-mappings.md).
+- **De-slop, UX myths, a11y & verification:** [ui-unslop-workflow.md](./ui-unslop-workflow.md) · [ux-principles-and-flows.md](./ux-principles-and-flows.md) · [accessibility-semantics.md](./accessibility-semantics.md) · [microcopy-and-noise.md](./microcopy-and-noise.md) · [convergence-protocol.md](./convergence-protocol.md).
