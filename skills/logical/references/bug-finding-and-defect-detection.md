@@ -33,15 +33,15 @@ Proactive, risk-ordered defect hunting and static/dynamic analysis — distinct 
 | Data races | Not for code reading alone: use **`go test -race` / Clang TSan** | Go: `2–20×` CPU, `5–10×` mem, exit 66; **executed paths only**, misses assembly/cgo/weak-memory. |
 | Parsers / decoders / memory safety | Not for example unit tests: use **fuzzing** (OSS-Fuzz / AFL++ / Go fuzz) + ASan/UBSan | 1.12M sessions (`arXiv:2510.16433`): 36% hit s1, **4.9%** by s26; **77%** recent bugs; **61.7%** driver blockers; ~30 min optimal. |
 | Invariants / round-trips / state machines | Not for brittle examples: use **Property-Based Testing** | Bounded by oracle strength & generator coverage. |
-| Test fault-finding strength | Not for line/branch coverage %: use **diff-scoped mutation testing** | Just 2014 (357 real faults): **73% coupled, 27% uncoupled**; line coverage barely tracks faults once suite size controlled (Inozemtseva & Holmes 2014). |
+| Test fault-finding strength | Not for line/branch coverage %: use **diff-scoped mutation testing** | Partial proxy (Just 2014, 357 real faults): **27%** of real faults uncoupled from common operators and **17%** from any sampled mutant; line coverage barely tracks faults once suite size controlled (Inozemtseva & Holmes 2014). |
 | Multi-tool CI reporting | Not for ad-hoc prose/JSON: emit **OASIS SARIF 2.1.0** | Standardized fingerprints/baselines. |
 
 ---
 
 ## 3. Review Size, Pace, Sweep & Legacy Ratchet Thresholds
 
-- **Change size:** target **~100–200 LOC** (Google median CL = 24 lines); hard cap **400 LOC** for defect-finding review (`>1,000 LOC` or `200 LOC / 50 files` = split required).
-- **Inspection pace (SmartBear/Cisco, 2,500 reviews, 3.2M LOC):** `<300 LOC/hr` optimal; `300–500` acceptable; **`>450–500 LOC/hr`** = below-avg defect density (**87%** of Cisco reviews); `>1,000 LOC/hr` = rubber stamp; min **5 min** even for 1 line. Max **60–90 min** per sitting. *(Primary PDF fact-check: 61% of reviews found 0 defects; >250 LOC capped ≤37 def/KLOC.)*
+- **Change size (review policy/heuristic):** prefer **~100–200 LOC** and cap defect-finding review near **400 LOC**; split larger changes (`>1,000 LOC` or `200 LOC / 50 files`) rather than claiming thorough review. Observational context: Google median CL is ~24 lines. These are practical policies, not an empirically proven universal optimum.
+- **Inspection pace (heuristic; observational association):** SmartBear/Cisco case-study data (2,500 reviews, 3.2M LOC at one company; sampled defect counts) associated slower review with more defects found — use `<300 LOC/hr` and `300–500 LOC/hr` as heuristic bands, not tested optima; `>450–500 LOC/hr` was associated with below-average defect density in that dataset (87% of reviews). Keep sittings to ~60–90 min. No universal minimum time per line or maximum LOC/hr is established. *(Cisco: 61% of reviews found 0 defects; >250 LOC capped ≤37 defects/KLOC.)*
 - **Diff-only vs whole-repo sweep:** default to **diff + caller/callee slice** (separate refactors from bugfixes). **Exception:** trigger whole-repo call-graph/SAST sweep when a small PR exposes an *existing* unvalidated helper to a new entrypoint!
 - **Legacy backlog ratchet (Coverity 2010):** `<1,000` existing alerts → triage/fix; **`>1,000`** → baseline old debt and gate **only new findings**.
 - **Severity scoring:** never let an LLM mentally calculate `CVSS v4.0` (270-row MacroVector table) — run a deterministic calculator + pair with **EPSS + CISA KEV + SSVC** (`Act` / `Attend` / `Track*` / `Track`).
@@ -55,7 +55,9 @@ Every confirmed `BUG_FOUND` report requires:
 2. **Defect class / rule ID** (`CWE-862`, `OWASP A01:2025`, linter rule, or Pass #1–11).
 3. **Reachable trigger & failing input:** path from realistic/untrusted entrypoint + concrete input/state/schedule that breaks it.
 4. **Impact & severity:** violated invariant + concrete consequence (tool-computed `CVSS v4.0` for vulns).
-5. **Verification proof:** failing test, PoC command, sanitizer/SAST trace — or explicit `unverified — blocked on <reason>` label. *(Unrefuted high-stakes hypothesis without PoC → label `OPEN/REVIEW`, NOT `BUG_FOUND` and NOT `NO_BUGS_FOUND`!)*
+5. **Verification proof:** failing test/PoC execution, or an independently checked code path establishing reachability, the violated invariant, and the consequence. A raw analyzer/sanitizer alert is a lead to investigate, not proof; confirm it by execution or independent code-path check before `BUG_FOUND`. Record exact command, revision/commit, and locally relevant dirty diff for consequential evidence; replay in isolation when practical. Where no available test seam can reach the failure path, keep a runnable original reproducer if possible and disclose that durable regression coverage was not added. If unverified, use explicit `unverified — blocked on <reason>`; *(unrefuted high-stakes hypothesis without proof → label `OPEN/REVIEW`, NOT `BUG_FOUND` and NOT `NO_BUGS_FOUND`!)*
+
+Do not emit a clean/`NO_BUGS_FOUND` verdict while a consequential check or load-bearing assumption remains unverified; label `OPEN/REVIEW` or `BLOCKED` instead.
 
 ---
 
@@ -75,7 +77,7 @@ Every confirmed `BUG_FOUND` report requires:
 
 1. Compiler strict warnings, fast linter, typechecker, diff-scoped SAST (`--baseline-commit --sarif`), SCA, and secret scan exit `0` **before** spending LLM tokens.
 2. Tests pass under `-race`/TSan + PR fuzz smoke where applicable; changed logic passes diff-scoped mutation test on high-risk paths.
-3. PR `>400 LOC` non-generated → flag `SPLIT REQUIRED` rather than asserting thorough review.
+3. PR `>400 LOC` non-generated (policy cap) → flag `SPLIT REQUIRED` rather than asserting thorough review.
 4. Every emitted bug passes the 5-field contract; every `NO_BUGS_FOUND` verdict follows [convergence-protocol.md](./convergence-protocol.md).
 
 ---
