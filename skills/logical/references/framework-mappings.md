@@ -68,6 +68,8 @@ Same logical UI intent, translated cleanly into each stack's native idioms and g
 
 ## Native Mobile: Apple HIG vs. Material Design 3
 
+Use the [Apple-native guide](./apple-native-development.md) and its HIG references for Apple platform decisions. The table is a cross-platform orientation aid; use the system control's sizing and behavior on your deployment targets.
+
 | Dimension | Apple HIG (iOS) | Material Design 3 (Android) |
 |---|---|---|
 | **Primary nav (phone)** | Bottom Tab Bar (`49pt` + home indicator; floating glass in modern iOS) | Bottom Navigation Bar (`80dp`, pill active indicator, 3–5 items) |
@@ -77,7 +79,7 @@ Same logical UI intent, translated cleanly into each stack's native idioms and g
 | **Type / grid units** | `pt` (Dynamic Type), `8pt` grid (`4pt` fine) | `sp` (text) / `dp` (layout), `8dp` grid (`4dp` fine) |
 | **Min touch target** | **`44 × 44 pt`** (default control size; 28pt floor only rare cases) | **`48 × 48 dp`** (~9mm physical) |
 
-*Cross-platform rule:* design touch targets to **`48×48`** (or `44px` minimum on web touch) so you satisfy both iOS, Android, and exceed WCAG 2.2 SC 2.5.8 (`24×24px` AA minimum). Note: native iOS inputs under `16px` trigger unwanted zoom on focus.
+Check native hit regions in the target platform's own units. For web touch UI, use the [web accessibility checks](./accessibility-semantics.md); Safari form-field zoom is a browser concern.
 
 ---
 

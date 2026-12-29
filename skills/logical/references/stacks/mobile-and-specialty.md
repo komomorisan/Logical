@@ -31,6 +31,8 @@ No single stack is best for every product. Choose the platform boundary first; a
 
 **Default fit:** Swift + SwiftUI app lifecycle, reaching into UIKit when SwiftUI lacks a needed API; mix frameworks rather than rewriting an existing app. Treat iPad as a first-class adaptive multitasking target, not a stretched phone.
 
+For design or implementation, open the [Apple-native guide](../apple-native-development.md) and read the linked local Apple HIG and Swift/SwiftUI references.
+
 **Choose Apple-native when** Apple-specific features are central: widgets/Live Activities, App Intents/Shortcuts, Apple Pencil, HealthKit/HomeKit, iCloud, iPad windows/keyboard/pointer, or an existing Swift team.
 
 - **Canonical components & catalogs:** build from SwiftUI controls and UIKit interop. Use [Apple Design Resources](https://developer.apple.com/design/resources/) and [SF Symbols](https://developer.apple.com/sf-symbols/); map UI intent through [framework-mappings.md](../framework-mappings.md). Generate with Xcode templates; use Previews and Accessibility Inspector during development.

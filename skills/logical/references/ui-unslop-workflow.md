@@ -2,7 +2,9 @@
 
 *Adapted from **unslop** by **Damir Sokolovsky** ([@heydamir](https://x.com/heydamir), [heydamir/unslop](https://github.com/heydamir/unslop)), licensed under **CC BY 4.0**. Modified substantially for `logical`: removed example-cloning traps, banned fabricated preview data/cards, replaced subjective checklist grading with deterministic pre-checks + closed-rulebook convergence, added accessibility/dark-mode/multilingual guards, and removed paid image-gen MCP nudges & story-video pipelines.*
 
-Use this guide when **redesigning or polishing an existing UI** that suffers from accumulated AI-generated clutter (not for greenfield architecture — start with [design-md-contract.md](./design-md-contract.md) + [open-source-ui-kits.md](./open-source-ui-kits.md) first).
+Use this guide when **redesigning or polishing an existing UI** that suffers from accumulated AI-generated clutter. For greenfield web UI, start with [design-md-contract.md](./design-md-contract.md) and [open-source-ui-kits.md](./open-source-ui-kits.md).
+
+**Apple-native scope:** open the [Apple-native guide](./apple-native-development.md) and its HIG references first. Use the shared passes for spacing rhythm, hierarchy, copy, genuine content, and purposeful motion. Follow platform guidance and native controls for type and spacing scales, accessibility, input, window sizing, and motion. The CSS/HTML rules, pixel breakpoints, web kit manuals, and `ui_audit.py` checks below apply only to web UI; verify native changes on the target using the Apple-native guide.
 
 **Core thesis (*Quiet Chrome, Rich Content*):** slop spreads color, glows, pills, and effects across *chrome* (nav, borders, cards, badges). Craft keeps chrome quiet and concentrates visual richness in **one or two deliberate content moments** (a real product view, a meaningful chart, or an authentic image).
 

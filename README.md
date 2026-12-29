@@ -135,3 +135,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_COND
 Adapted third-party references (with modifications documented inside each file):
 - [`ui-unslop-workflow.md`](./skills/logical/references/ui-unslop-workflow.md) — adapted from [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (`@heydamir`), under **CC BY 4.0**.
 - [`design-md-contract.md`](./skills/logical/references/design-md-contract.md) — adapted from [google-labs-code/design.md](https://github.com/google-labs-code/design.md) by Google Labs, under **Apache License 2.0**.
+- [The Swift Programming Language](./skills/logical/references/apple/swift-book/README.md) — pinned offline Markdown edition, with upstream attribution and license.

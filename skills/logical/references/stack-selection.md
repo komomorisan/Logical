@@ -8,6 +8,7 @@ Skim-first entry point for choosing or confirming a project stack. Load **one** 
 - [stacks/backend-and-data.md](./stacks/backend-and-data.md) — APIs, workers/jobs, storage, analytics/ML, deploy, observability, automation. Load for server-side or data-platform decisions.
 
 **UI companions (do not duplicate, do not use to pick a stack):**
+- [apple-native-development.md](./apple-native-development.md) — for Swift, SwiftUI, UIKit, or AppKit, read the matching Apple docs before implementation.
 - [framework-mappings.md](./framework-mappings.md) — load after a stack/framework is chosen, to translate UI intent into its native components and contracts.
 - [open-source-ui-kits.md](./open-source-ui-kits.md) — load after stack/framework and accessibility needs are known; then load only the **one** matching `ui-kits/*.md` manual.
 

@@ -64,6 +64,7 @@ Keep existing Eleventy projects; the project is now [Build Awesome](https://www.
 **Default:**
 - **Existing web UI, all three OS:** **Tauri** for smaller footprint and OS WebViews; **Electron** when consistent Chromium rendering, Node/native addons, or Chromium debugging matter more than installer/RAM size.
 - **Single OS or deep platform fidelity:** native toolkit—WinUI 3/Windows App SDK, SwiftUI/AppKit, GTK 4/libadwaita. Do not put a web shell where OS integration/native controls are the product.
+- **Native macOS development:** open the [Apple-native guide](../apple-native-development.md) and read the linked local Apple HIG and Swift/SwiftUI references.
 - **One custom UI across desktop and mobile:** **Flutter**; for an existing .NET/XAML, C++/QML, or Kotlin/JVM team, use **Avalonia**, **Qt**, or **Compose Multiplatform** rather than switching languages.
 
 | Pick | Official start / component kit | Constraints, packaging, accessibility |
